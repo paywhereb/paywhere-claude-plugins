@@ -11,7 +11,8 @@ the FI admin screens, answer keys, "demo beats", or any other hint that behaviou
 The only demo-shaped constraints allowed inside skills are the product constraints we actually
 ship with: draft emails, never send; narrate QuickBooks writes instead of performing them;
 propose payments and hand over the `/confirm` link; unattended runs stamp `sessionType`.
-`demo-setup` and `demo-inject` are presenter tools and may talk about the demo.
+The plugin has no presenter skills any more (ENG-473, 2026-12-02): worlds, the answer key and live injects
+live on the paywhere-demo-seeder page, so nothing in `paywhere-smb/skills/` may talk about the demo.
 
 **Why:** Brett (2026-09-02): "Don't make the skills obviously drive demo-only/canned behaviour.
 They should look generally real." A bank evaluating the connector reads the skills.

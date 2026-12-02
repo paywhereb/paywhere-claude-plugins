@@ -14,7 +14,7 @@ Where the numbers come from:
   byte-identical copy lives in `paywhere-qbo-mcp/src/demo/world/` and seeds
   the books; the same module emits the Gmail and Calendar manifests.
 - **Answer key:** `answerKey` (shape: `types.ts` → `AnswerKey`). The seeder page
-  shows `answerKeySummary` after a build and `/demo-setup` reports it; the eval suite grades against the
+  shows `answerKeySummary` after a build; the eval suite grades against the
   full key. Nothing in it is hand-entered.
 - **Date model:** two anchors, `today` and `horizon` (the most recent
   Sunday), plus a calendar-pinned annual layer (seasonality, stress periods,
@@ -28,8 +28,7 @@ Where the numbers come from:
 answer key (`GET /api/answer-key?today=<today>`), and the September 2026 one
 is checked into paywhere-demo-seeder as
 `packages/world/src/world/fixtures/answer-key-2026-09-02.json`. At demo time
-the seeder page shows `answerKeySummary` (and copies it in its setup
-summary for `/demo-setup`), a subset
+the seeder page shows `answerKeySummary`, a subset
 with the same paths (`balances`, `trueAvailable`, `tax.{reserveBalance,
 collectedNotRemitted, shortfall, missedSweeps, nextRemittance}`,
 `ar.{aging, largestOverdue, unbookedReceipt, chaseOrder}`,
@@ -39,10 +38,9 @@ collectedNotRemitted, shortfall, missedSweeps, nextRemittance}`,
 (`monthly`, `lows`, `cashBridge`, `forecast13w`, `van`, `whatIf`,
 `settlements`, `referrals`, `profitability`) is in the full key only.
 
-> Setup: `/demo-setup` reads the books' `dateModel` (`get_demo_dates`), has
-> the presenter build the world on the seeder page with it (≈ 5 min for
-> ≈ 1,000 rows), reads the world back through the connector and reports the
-> answer-key summary. Books are shared and
+> Setup: the seeder builds each presenter's world on the books' `dateModel`
+> (the one `get_demo_dates` returns) and checks it after every build; the
+> presenter only connects Paywhere with their demo login once. Books are shared and
 > read-only (reseeded 5am ET); the bank world is per presenter. Mail and
 > calendar are seeded by `paywhere-qbo-mcp/scripts/seed-google.mjs` into the
 > shared `demo-nick@paywhere.com` account.
@@ -213,8 +211,8 @@ paywhere-demo-seeder's world package ships `npm test` (`packages/world/scripts/v
 closes deterministically within a week, answer-key balances equal the running
 sums, deposits precede withdrawals per account, the operating balance never
 goes negative, the fixture deep-equals `buildWorld(fixture.dateModel)` in
-both repos, and the reserve/tax invariants hold. `/demo-setup`'s readback
-asserts the same closings through the connector.
+both repos, and the reserve/tax invariants hold. The seeder's post-build check
+asserts the same closings through the bank's client API.
 
 ## Frozen: Meridian Staffing (D9)
 
