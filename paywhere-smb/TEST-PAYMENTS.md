@@ -8,7 +8,7 @@ the seeded demo mock bank. That environment has no pre-configured
 would come back empty), so every payee below is given as **inline** recipient
 details instead of a `recipientId`.
 
-This is unrelated to `/demo-setup` and the Meridian dataset (`DATASET.md`) —
+This is unrelated to the demo seeder and the Meridian dataset (`DATASET.md`) —
 that world is a self-contained mock bank with its own saved payees keyed by
 name. Use *this* file when you need to hit rails that actually validate a
 payment request end-to-end.

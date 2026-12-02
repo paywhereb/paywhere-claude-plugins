@@ -48,7 +48,7 @@ cd paywhere-claude-plugins
 
 In Cowork, use the "side-load a plugin file" picker and select the `.plugin`
 file. Connect the four connectors below, pick a working folder, and start
-with "set me up" (or `/demo-setup` on the hosted sandbox — see Demo setup).
+with "set me up" (on the hosted sandbox, see Demo setup first).
 
 ### Claude Code — install from the marketplace
 
@@ -70,7 +70,7 @@ Wired in [`.mcp.json`](.mcp.json):
 
 | Connector | Role | Notes |
 |---|---|---|
-| **Paywhere** — `https://demo.dev.paywhere.com/mcp` | Your bank: balances, 12 months of cleared and pending activity, saved payees, ACH / wire / batch payments (staged for passkey approval), internal transfers, transaction enrichment | Staged payments are approved on the bank's `/confirm` page |
+| **Paywhere** — `https://demo.dev.paywhere.com/mcp` | Your bank: balances, 12 months of cleared and pending activity, saved payees, ACH / wire / batch payments (staged for passkey approval), internal transfers | Staged payments are approved on the bank's `/confirm` page |
 | **quickbooks** — `https://qbo.dev.paywhere.com/mcp` | Your books: invoices, payments, deposits, bills, bill payments, purchases, journal entries, estimates, aging, P&L, balance sheet, customers/vendors/employees | **Read-only**; skills narrate any booking they would make |
 | **gmail** — `https://gmailmcp.googleapis.com/mcp/v1` | Reminder drafts; vendor invoices, quotes, payroll summaries, renewal notices as evidence | **Drafts only** — never send/reply/forward |
 | **google calendar** — `https://calendarmcp.googleapis.com/mcp/v1` | Dated obligations: payroll, the remittance day, estimates, renewals, appointments | Read; a reminder event only when you ask, no attendees |
@@ -125,16 +125,19 @@ just happen.
 
 ### Demo setup (hosted sandbox only)
 
-The hosted sandbox (`demo.dev.paywhere.com`) carries seeder tools that build a
-per-presenter bank world for Nick's HVAC, a Kansas City owner-operator; the
-shared QuickBooks sandbox, mailbox and calendar are seeded to match. The demo
-persona lives in server data ([`DATASET.md`](DATASET.md)); no skill hardcodes
-it.
+The **Paywhere demo seeder** (a staff web page, Paywhere Google sign-in)
+builds a per-presenter bank world for Nick's HVAC, a Kansas City
+owner-operator, on the mock bank behind the hosted sandbox
+(`demo.dev.paywhere.com`); the shared QuickBooks sandbox, mailbox and calendar
+are seeded to match. The demo persona lives in server data
+([`DATASET.md`](DATASET.md)); no skill hardcodes it, and the plugin has no
+demo-only skills.
 
-| Skill | What it does |
-|---|---|
-| **demo-setup** | Builds your own Nick's HVAC bank world (async seed, polled), reads it back through the connector, reports the answer-key summary. |
-| **demo-inject** | Ready prompts for live moments: "Westport just paid", an emergency-call settlement, a failed autopay. |
+There is nothing to run in Claude. Once, open the seeder page to see your demo
+login (`demo-<name>`) and connect Paywhere with it. After that the seeder keeps
+your world built and dated to match the books, and you just ask: "show my
+balances", "pay my bills". The page also has the answer key, **Rebuild world**
+and the one-click live injects ("Westport just paid").
 
 To run the demo: [`../demo/LIVE-SCRIPT.md`](../demo/LIVE-SCRIPT.md) is what to
 type, in order; [`../demo/SCENARIOS.md`](../demo/SCENARIOS.md) covers the

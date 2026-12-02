@@ -281,8 +281,8 @@ the config schema and field reference.
 
 The Nick's HVAC demo: [`demo/LIVE-SCRIPT.md`](demo/LIVE-SCRIPT.md) is what to
 type, in order; [`demo/SCENARIOS.md`](demo/SCENARIOS.md) covers the Cowork
-project setup (`/demo-setup` on the hosted sandbox), the FI seat and the live
-injects.
+project setup (your world comes from the demo seeder page), the FI seat and
+the live injects.
 
 ## Provenance
 
