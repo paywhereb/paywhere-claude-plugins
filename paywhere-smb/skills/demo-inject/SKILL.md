@@ -1,6 +1,6 @@
 ---
 name: demo-inject
-version: 2.0.1
+version: 2.0.2
 disable-model-invocation: true
 description: >
   PRESENTER-ONLY, demo deployments only. Prepares live "money just landed" or
@@ -62,15 +62,23 @@ twice credits the customer twice).
 
 Each block: what the presenter enters in **Live inject** on the seeder page,
 what changes in the answer key, then the owner-voice follow-up to paste.
-Show the values as a short table the presenter can copy field by field. The
-page asks for confirmation before it posts. **Post date** is always the
+For anything but the one-click preset, show the values as a short table the
+presenter can copy field by field; every row needs a statement description
+(the page refuses a blank one, since the assistant finds a row by its text).
+The page asks for confirmation before it posts. **Post date** is always the
 world's `dateModel.today` from the summary (normally today; the page fills
 in the presenter's local date, so change it only if they differ).
 
 ### (a) "Westport just paid": the largest overdue customer pays
 
-The page has a one-click preset for this: **Preset: <customer> pays $…**
-fills the form from the world's largest overdue invoice. Otherwise:
+**One click:** tell the presenter to press **<customer> pays $…** under Live
+inject and OK the confirm. Nothing to type. The page builds that row from the
+world: the largest overdue invoice's amount, and texts copied from the
+customer's own earlier receipts (for Westport, `ACH CR AVIDXCHANGE
+CORNERSTONE PM` with description `Westport Commons (Cornerstone Property
+Mgmt) - <invoice number>`; a check, wire or card payer gets its own rail).
+It posts once per build; the button then shows **Posted** until a rebuild.
+Only if the button is missing, use **Post something else** with:
 
 | Field | Value |
 |---|---|
@@ -78,7 +86,8 @@ fills the form from the world's largest overdue invoice. Otherwise:
 | Direction | Money in |
 | Type | Transfer |
 | Amount | `ar.largestOverdue.amount` |
-| Statement description | `ACH CR <the customer's AP descriptor, e.g. AVIDXCHANGE CORNERSTONE PM>` |
+| Statement description (required) | the customer's AP descriptor, e.g. `ACH CR AVIDXCHANGE CORNERSTONE PM` |
+| Description | `<customer> - <invoice number>` |
 
 Changes: `ar.largestOverdue` disappears from the chase list on the next run
 (the credit now matches the open invoice → "received, not yet booked");

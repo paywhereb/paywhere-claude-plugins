@@ -185,8 +185,8 @@ just done is appended live.
 
 Presenter-voice prompts. `/demo-inject` reads the amount from the live answer
 key and tells you what to enter in the seeder page's **Live inject** (the
-page has a one-click preset for the largest overdue customer paying); you
-post it there. Injects are permanent for this world: rebuild on the seeder
+largest overdue customer paying is a one-click button there, worded like
+that customer's own receipts); you post it there. Injects are permanent for this world: rebuild on the seeder
 page before the real demo if you inject in rehearsal.
 
 **Westport just paid** (before the tax sweep, or to move the payroll headroom live):
