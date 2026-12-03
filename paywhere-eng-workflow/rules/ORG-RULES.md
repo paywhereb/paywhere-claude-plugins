@@ -101,8 +101,11 @@ or cherry-pick path instead:
   release branch,** directly or through a fix branch. Fix branches are cut
   from `release/X.Y` and carry only the fix; changes on `production` ship
   in its next minor release.
-- **Merging a `release/*` branch into `main`.** A release-branch fix
-  reaches `main` by `git cherry-pick -x` in its own PR.
+- **Merging a `release/*` branch into `main`.** A fix reaches `main`,
+  and every other release line customers run that needs it, by
+  `git cherry-pick -x`: one PR per target branch, each with the fix's
+  Linear ticket key. Porting is part of the fix: it isn't done until
+  every port has merged or the ticket says why a line doesn't need it.
 
 The required `release-flow / release-flow` check blocks a wrong head
 branch on PRs into `production` and `release/*`. It can't tell where a fix
