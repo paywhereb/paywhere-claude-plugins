@@ -107,10 +107,12 @@ or cherry-pick path instead:
   Linear ticket key. Porting is part of the fix: it isn't done until
   every port has merged or the ticket says why a line doesn't need it.
 
-The required `release-flow / release-flow` check blocks a wrong head
-branch on PRs into `production` and `release/*`. It can't tell where a fix
-branch was cut from. Full process: `paywhere-devops/docs/release-workflow.md`
-§5–§6.
+The `release-flow / release-flow` check reports a wrong head branch on
+PRs into `production` and `release/*`. It isn't required yet, so it
+doesn't block a merge; it will once the ruleset change in
+`paywhere-devops#120` is applied. It can't tell where a fix branch was cut
+from. Full process: `paywhere-soc2/docs/procedures/change-management.md`,
+Stage 2, steps 5–6.
 
 ## Org-wide headlines
 
