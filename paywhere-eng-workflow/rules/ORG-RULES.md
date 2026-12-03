@@ -88,6 +88,32 @@ what puts the file into an agent's context.
   people. Do not add the human doc to the agent table — everything
   factual in it should already live in the files the table lists.
 
+## Release branches — `production` and `release/*`
+
+Repos with a promotion line (`paywhere-admin` today) release `main` →
+`production` and hotfix a released version on its `release/X.Y` branch.
+Refuse or flag these, say which rule it breaks, and offer the fix-branch
+or cherry-pick path instead:
+
+- **A PR into `production` from anything but `main`.** A fix for a
+  released version goes into `release/X.Y`.
+- **Merging `main`, `production` or another `release/*` branch into a
+  release branch,** directly or through a fix branch. Fix branches are cut
+  from `release/X.Y` and carry only the fix; changes on `production` ship
+  in its next minor release.
+- **Merging a `release/*` branch into `main`.** A fix reaches `main`,
+  and every other release line customers run that needs it, by
+  `git cherry-pick -x`: one PR per target branch, each with the fix's
+  Linear ticket key. Porting is part of the fix: it isn't done until
+  every port has merged or the ticket says why a line doesn't need it.
+
+The `release-flow / release-flow` check reports a wrong head branch on
+PRs into `production` and `release/*`. It isn't required yet, so it
+doesn't block a merge; it will once the ruleset change in
+`paywhere-devops#120` is applied. It can't tell where a fix branch was cut
+from. Full process: `paywhere-soc2/docs/procedures/change-management.md`,
+Stage 2, steps 5–6.
+
 ## Org-wide headlines
 
 These are promoted headlines — the canonical body of each rule lives in
